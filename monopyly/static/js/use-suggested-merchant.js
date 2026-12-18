@@ -6,7 +6,7 @@ import { SuggestionSelector } from 'dry-foundation/form-suggestions';
 
 (function() {
 
-  const $suggestion = $(".merchant-suggestion .merchant");
-  new SuggestionSelector($suggestion);
+  const suggestion = document.querySelector(".merchant-suggestion .merchant");
+  new SuggestionSelector(suggestion);
 
 })();

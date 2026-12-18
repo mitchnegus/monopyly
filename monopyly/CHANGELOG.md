@@ -290,6 +290,7 @@
 ### 1.7.4 (in progress)
 
 - Fix bug where credit reconciliation content fails to show overlay
+- Fix bug where merchant suggestions in credit reconciliation are not populated
 
 
 <a name="bottom" id="bottom"></a>
