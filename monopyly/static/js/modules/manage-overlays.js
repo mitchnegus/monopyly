@@ -29,7 +29,7 @@ class OverlayManager {
    * @param {string} htmlOverlay - The HTML containing the overlay.
    */
   addOverlay(htmlOverlay) {
-    this.$container.prepend(htmlOverlay)
+    this.$container.prepend(htmlOverlay);
     // The overlay container is given the 'overlay' class
     this.$overlay = $('.overlay');
     this.#bindClose();

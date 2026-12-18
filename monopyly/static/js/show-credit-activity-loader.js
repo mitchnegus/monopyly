@@ -17,7 +17,7 @@ import { OverlayManager } from "./modules/manage-overlays.js";
 
   // Define the action to execute after executing the request
   function action(response) {
-    overlayManager.addOverlay(response);
+    overlayManager.addOverlay(response["content"]);
   }
 
   // Add GET request action to the link button

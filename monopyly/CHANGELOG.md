@@ -287,4 +287,9 @@
 - Bump dependencies and minimum Python version (3.11)
 
 
+### 1.7.4 (in progress)
+
+- Fix bug where credit reconciliation content fails to show overlay
+
+
 <a name="bottom" id="bottom"></a>
