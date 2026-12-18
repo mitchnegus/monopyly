@@ -240,7 +240,7 @@ class _Matchmaker(ABC):
         for original, replacement in replacements:
             field = field.replace(original, replacement)
         tokens = set(wordpunct_tokenize(field.replace("'", "").casefold()))
-        removals = ["and", "the", "of"]
+        removals = ["and", "the", "of", "by"]
         for word in removals:
             tokens.discard(word)
         return tokens

@@ -289,6 +289,7 @@
 
 ### 1.7.4 (in progress)
 
+- Ignore word "by" in credit reconciliation comparisons
 - Fix bug where credit reconciliation content fails to show overlay
 - Fix bug where merchant suggestions in credit reconciliation are not populated
 - Include `dry_foundation.static` in exempted session-key-clearing endpoints
