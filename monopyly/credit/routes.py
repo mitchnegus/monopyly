@@ -217,11 +217,8 @@ def clear_statement_focus():
     exempt_endpoints = (
         "credit.expand_transaction",
         "credit.delete_transaction",
-        "static",
-        None,
     )
-    if request.endpoint not in exempt_endpoints:
-        session.pop("statement_focus", None)
+    _clear_session_item("statement_focus", exempt_endpoints=exempt_endpoints)
 
 
 @bp.route("/_update_statement_due_date/<int:statement_id>", methods=("POST",))
@@ -324,11 +321,8 @@ def clear_reconciliation_info():
         "credit.suggest_transaction_autocomplete",
         "credit.add_subtransaction_fields",
         "credit.delete_transaction",
-        "static",
-        None,
     )
-    if request.endpoint not in exempt_endpoints:
-        session.pop("reconciliation_info", None)
+    _clear_session_item("reconciliation_info", exempt_endpoints=exempt_endpoints)
 
 
 @bp.route("/transactions", defaults={"card_id": None})
@@ -614,3 +608,10 @@ def infer_statement():
         return str(statement.issue_date)
     else:
         return ""
+
+
+def _clear_session_item(key, exempt_endpoints=None):
+    given_exempt_endpoints = set(exempt_endpoints) if exempt_endpoints else set()
+    required_exempt_endpoints = {"static", "dry_foundation.static", None}
+    if request.endpoint not in given_exempt_endpoints | required_exempt_endpoints:
+        session.pop(key, None)
