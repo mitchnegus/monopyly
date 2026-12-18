@@ -287,7 +287,7 @@
 - Bump dependencies and minimum Python version (3.11)
 
 
-### 1.7.4 (in progress)
+### 1.7.4
 
 - Ignore word "by" in credit reconciliation comparisons
 - Fix bug where credit reconciliation content fails to show overlay
